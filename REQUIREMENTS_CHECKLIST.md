@@ -1,70 +1,55 @@
 # Final Project — Requirements Checklist
 
 Team: Ashvin Sharma, Nikunj Kantaria, Sahaj Singh
-Source: `Project Details and Requirements.docx` (re-read in full 2026-11-21)
+Source: `Project Details and Requirements.docx`. Final submission due **Mon Dec 15, 2026** (team target: Sun Dec 14).
+Who owns what: `TEAM_TASKS.md` and the GitHub issues.
 
-Legend: [x] done · [~] planned / in progress · [ ] not started · (!) needs the team
+Legend: [x] done · [ ] to do (owner)
 
-## Milestone 1 — Tableau draft (due Sun 2026-11-22 11:59 pm)
-- [x] First version of the charts + dashboard in Tableau, published link submitted:
-  https://public.tableau.com/app/profile/nikunj.kantaria/viz/StormImpactExplorerDraft/StormImpactExplorerDraft
-- (!) Delete the older duplicate "Storm_Impact_Draft" from the Tableau Public profile.
+## Milestone 1 — Tableau draft (done)
+- [x] Published: https://public.tableau.com/app/profile/nikunj.kantaria/viz/StormImpactExplorerDraft/StormImpactExplorerDraft
 
-## Final submission: report PDF + live app URL + GitHub link + contribution statement per member
+## Final submission: report PDF + live app URL + GitHub link + contribution statements + recorded video
 
 ### 1. Dataset (What)
-- [x] Open, reputable source: NOAA NCEI Storm Events Database (listed on Data.gov), public domain.
-- [x] >= 12 columns (21) and >= 1,000 rows (37,987).
-- [x] >= 4 categorical (state, region, season, event_type, hazard_group, source, county_zone)
-      and >= 4 numerical (deaths, injuries, property/crop/total damage, duration_hours, lat/lon).
-- [x] Cleaning steps recorded (`scripts/clean_data.py` prints the numbers).
-- [ ] Report: cite source + license, cleaning steps, attribute table (attribute | type | key/value),
-      one paragraph on domain relevance, one on the questions the data answers.
+- [x] NOAA NCEI Storm Events Database (on Data.gov), public domain.
+- [x] 21 columns, 37,987 rows. Categorical columns include state, region, season, event_type, hazard_group
+      and source; quantitative columns include deaths, injuries, the damage columns and duration.
+- [x] Cleaning recorded (`python scripts/clean_data.py` prints every number).
+- [ ] `data/DATA_DICTIONARY.md` and the report's attribute table (Ashvin).
+- [ ] Report: source + license, cleaning steps, domain paragraph, questions paragraph (Ashvin).
 
 ### 2. User (Why)
-- [x] Specific audience: state emergency-management directors.
-- [ ] Report: their decisions, the data that supports them, why a visualization beats a table.
-- [ ] Report: 3-4 tasks in course vocabulary (action + target + attributes).
-- [ ] Report: validation paragraph.
+- [x] Audience: state emergency-management directors.
+- [ ] Report: decisions, why a visualization beats a table, 3-4 abstract tasks, validation paragraph (Ashvin).
 
 ### 3. Charts (How)
-- [~] Four interactive charts, each answering a distinct question with a takeaway title:
-      state map (geographic), yearly trend by hazard (change over time),
-      kill-vs-destroy scatter (relationship of two quantitative attributes),
-      custom React + D3 "hazard clock" (seasonal distribution).
-- [~] At least 2 chart types (map, bars, scatter, radial heatmap).
-- [~] Custom chart is a real Dash custom component (JS/React + D3), not a Plotly chart.
-- [~] Every chart has an interaction; >= 2 callback-driven controls; a click in one chart updates others.
-- [ ] Report: one paragraph per chart (marks, channels, why they fit, one rejected alternative;
-      for the custom chart, how it was built); one sentence per control naming the user question.
-- [ ] Report: one paragraph on what changed since the Tableau draft (notes in `tableau/MILESTONE1.md`).
+- [x] Four interactive charts with data-driven takeaway titles: map, stacked bars, scatter, hazard clock.
+- [x] The custom chart is a real Dash component written in React + D3 (`components/hazard_clock`).
+- [x] Every chart has a tooltip and is clickable. Controls: upload, metric, years, clock scale.
+      Clicks in any chart filter the others.
+- [x] Report: Charts section, controls, and what changed since Tableau (`04_charts.tex`).
+- [x] Figures 1-4 in `report/figures/`.
 
 ### 4. Web application
-- [~] Dash app with file upload; every chart generated from the uploaded file (cleaned CSV or raw NOAA file).
-- [~] App tells the visual narrative (story text, takeaway titles).
-- [ ] Hosted publicly (Hugging Face Spaces) and kept live until grades are posted.
-      Free tiers sleep, so open the link shortly before submitting/presenting.
-- [ ] GitHub repo: README (description + how to run locally), requirements.txt, the dataset.
-- [ ] App URL on report page 1 and in the presentation.
+- [x] Upload works for the cleaned CSV and raw NOAA files; every chart is built from the uploaded file.
+- [x] Live: https://storm-impact-explorer.onrender.com (free Render plan; it sleeps, so open it a minute early).
+- [x] GitHub repo with README (description + how to run locally), requirements.txt, and the dataset.
+- [x] App URL on report page 1 (`report/main.tex`).
 
-### 5. Report (3-5 pages incl. references, official IEEE conference template, double column)
-- [ ] Page 1: title, member names, app URL, GitHub URL, 3-5 sentence abstract.
-- [ ] Introduction, Dataset (What), User (Why), Charts (How), Use Case, Conclusion.
-- [ ] Every figure numbered, captioned, and referenced in the text.
+### 5. Report (3-5 pages, IEEE conference template, double column)
+- [x] Page 1: title, names, app URL, GitHub URL. [ ] Abstract (Ashvin).
+- [ ] Introduction, Dataset, User (Ashvin) · [x] Charts (Nikunj) · [ ] Use Case, Conclusion (Sahaj).
+- [ ] References checked, PDF compiled on Overleaf, within 5 pages (Sahaj).
+- [ ] Every figure referenced in the text. The Charts section cites Figs. 1-4; the Use Case should too.
 
-### 6. Presentation (6-8 min, live in class)
-- [ ] Problem & user (1 min), live demo (3-4 min), key insights (1-2 min), decision support + limitations (1 min).
-- (!) Every member speaks.
-- [ ] Backup screenshots / short screen recording in case the network or app fails.
+### 6. Video (replaces the live presentation, 6-8 min)
+- [x] Script and timing in `video/SCRIPT.md`; title slide `video/title_slide.png`.
+- [ ] Segment 1 (Ashvin) · Segment 2, demo (Nikunj) · Segment 3 + joining the parts (Sahaj).
+- [ ] Final video uploaded (Drive or YouTube, unlisted) and linked in the README; not committed to Git.
+- [ ] Backup screenshots in `docs/screenshots/` (Sahaj).
 
-### 7. Policies — need the whole team
-- (!) **Equal contribution shows in the GitHub history.** Add Ashvin and Sahaj as collaborators,
-      and have each of them commit their own parts (e.g. report sections, README, slides, data notes).
-      Commits must come from each person's own account; nobody should commit under someone else's name.
-- (!) Contribution statement for each member (short, honest, matches the commits).
-- (!) AI use is allowed, but every member must be able to explain all of the work in the
-      presentation. Each member should read the code and the "how it works" notes before presenting.
-
-## Open questions for the team
-- Final submission due date and presentation date?
-- Who presents which segment, and who owns which report sections?
+### 7. Policies
+- [ ] Each member commits their own work from their own GitHub account. Contribution is judged from the history.
+- [ ] Each member writes their own paragraph in `CONTRIBUTIONS.md`.
+- [ ] Everyone reads `docs/HOW_IT_WORKS.md`; every member must be able to explain all of the work.

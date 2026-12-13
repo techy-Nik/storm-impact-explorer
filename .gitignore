@@ -31,3 +31,5 @@ desktop.ini
 .vscode/
 .idea/
 components/hazard_clock/storm_clock/
+*.mp4
+*.mov
