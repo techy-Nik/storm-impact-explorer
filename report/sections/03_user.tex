@@ -1,12 +1,38 @@
-% OWNER: Ashvin. Needs: the audience (state emergency-management directors), the decisions they make
-% (where to pre-position crews and supplies, which hazards get preparedness budget, when to staff up),
-% the data that supports those decisions, why a visualization beats a table,
-% 3-4 abstract tasks in course vocabulary (action + target + attributes, Munzner \cite{munzner2014}), e.g.
-%   T1 Locate/compare: which states have the highest impact (state, metric)
-%   T2 Identify trends: how impact changes over years per hazard (year, hazard_group, metric)
-%   T3 Identify correlation/outliers: hazards that kill vs. destroy (deaths, damage, event_type)
-%   T4 Identify distribution/extremes: peak months per hazard (month, hazard_group, metric)
-% and a validation paragraph (how we would check the tool helps: e.g. walk a director through the
-% tasks, time-to-answer vs. a spreadsheet, compare with FEMA/NOAA published rankings).
+% OWNER: Ashvin.
 \section{User Identification (Why)}\label{sec:user}
-TODO (Ashvin).
+
+\subsection{Audience and decisions}
+Our audience is the director of a state emergency-management agency. Before each season the director faces
+three decisions: where to place crews and supplies, which hazards should get preparedness money, and which
+months need extra staff. The dataset supports each one. State and county show where losses happen, hazard
+group with deaths, injuries and damage shows what causes them, and month and year show when they happen.
+
+\subsection{Why a visualization}
+A table of 37,987 rows can return one number, but it does not show a pattern. A director would need to sort
+and total it again for every state, hazard and month. On a map, neighboring states with high losses stand out
+at once. In a bar chart, 2017 and 2018 clearly rise above the other years; together they hold 44\% of the
+decade's damage. A scatter plot separates hazards that kill from hazards that destroy property, which two
+sorted lists would not show. The exact numbers are still available in the tooltips and the events table.
+
+\subsection{Abstract tasks}
+We describe the user's questions as an action, a target and the attributes involved~\cite{munzner2014}:
+\begin{itemize}
+\item \textbf{T1, Where.} Compare impact across states and locate the highest (query: compare; target:
+extremes and spatial distribution; attributes: state, impact metric).
+\item \textbf{T2, When across years.} Discover how impact changes over time and which hazards cause the
+spikes (analyze: discover; target: trend and outliers; attributes: year, hazard group, impact metric).
+\item \textbf{T3, Kill vs.\ destroy.} Explore how damage relates to deaths and find hazards that are high in
+only one (search: explore; target: correlation and outliers; attributes: event type, total damage, deaths).
+\item \textbf{T4, When within a year.} Identify the peak months of each hazard (query: identify; target:
+distribution and extremes; attributes: month, hazard group, impact metric).
+\end{itemize}
+The impact metric is damage, deaths, injuries or number of events, chosen by the user. Each task is answered
+by one chart in the next section.
+
+\subsection{Validation}
+We have not tested the app with a real director, so we describe how we would. We would ask a few
+emergency-management staff to answer one question per task, such as ``In which month does heat kill the most
+people in Arizona?'', once with the app and once with the same data in a spreadsheet. We would compare
+accuracy and time, and then ask whether the answers would change a staffing or budget decision. This checks
+the problem and the design choices, not only whether the code runs. We would also compare our state and hazard
+rankings with published NOAA summaries to catch data errors.
