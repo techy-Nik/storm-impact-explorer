@@ -1,0 +1,32 @@
+{
+  "name": "storm_clock",
+  "version": "1.0.0",
+  "description": "Hazard clock: a radial month x hazard heatmap Dash component built with React and D3",
+  "main": "src/lib/index.js",
+  "license": "MIT",
+  "author": "Ashvin Sharma, Nikunj Kantaria, Sahaj Singh",
+  "scripts": {
+    "build:js": "webpack --mode production",
+    "build:py": "python -m dash.development.component_generator ./src/lib/components storm_clock -p package-info.json",
+    "build:copy": "node copy_package.js",
+    "build": "npm run build:js && npm run build:py && npm run build:copy"
+  },
+  "dependencies": {
+    "d3-format": "^3.1.0",
+    "d3-interpolate": "^3.0.1",
+    "d3-scale": "^4.0.2",
+    "d3-selection": "^3.0.0",
+    "d3-shape": "^3.2.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "babel-loader": "^9.2.1",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-docgen": "^5.4.3",
+    "webpack": "^5.97.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
