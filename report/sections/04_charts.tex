@@ -13,7 +13,7 @@ below the charts a table lists the ten largest events in the current view as an 
 \label{fig:map}
 \end{figure}
 
-\subsection{Where: state map}
+\subsection{Where (T1): state map}
 Fig.~\ref{fig:map} is a choropleth. Its marks are areas (states), and its channel is the luminance of one
 blue hue, from light (little) to dark (a lot). The color scale is logarithmic because state totals range
 from about \$1M to \$68.4B (Texas). On a linear scale every state except a handful would look the same pale
@@ -22,7 +22,7 @@ We rejected a sorted bar chart of 51 states: it ranks more precisely but hides r
 the Gulf Coast. The precise rank is still in the tooltip and in the title, e.g. ``Texas has the most
 damage: \$68.4B (29\% of the total)''.
 
-\subsection{When across years: stacked bars}
+\subsection{When across years (T2): stacked bars}
 Fig.~\ref{fig:trend} uses bars split into one segment per hazard. Year and value use position on a common
 aligned scale, the most accurate channel for magnitude, and hue identifies the hazard. The title is
 computed from the data. For the full dataset it reads ``Damage peaked in 2017 at \$63.2B, 3.3$\times$ the
@@ -37,7 +37,7 @@ streamgraph, which has no common baseline.
 \label{fig:trend}
 \end{figure}
 
-\subsection{Kill vs.\ destroy: scatter}
+\subsection{Kill vs.\ destroy (T3): scatter}
 Fig.~\ref{fig:scatter} shows the relationship between two quantitative attributes, using one point per
 NOAA event type. The channels are:
 \begin{itemize}
@@ -59,7 +59,7 @@ false comparisons.
 \label{fig:scatter}
 \end{figure}
 
-\subsection{When within a year: the hazard clock (custom component)}
+\subsection{When within a year (T4): the hazard clock (custom component)}
 Fig.~\ref{fig:clock} is our custom chart, a radial heatmap. The marks are arc cells. Angle encodes the
 month, clockwise from January, and each ring is one hazard. Cell luminance encodes that month's share of
 the hazard's yearly total, so every ring shows its seasonal shape whatever its size. A toggle switches to
