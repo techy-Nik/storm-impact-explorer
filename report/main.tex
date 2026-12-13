@@ -1,0 +1,52 @@
+% IEEE conference template (IEEEtran, double column). Compile on Overleaf or with pdflatex + bibtex.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\newcommand{\appurl}{\url{https://huggingface.co/spaces/techy-Nik/storm-impact-explorer}}
+\newcommand{\repourl}{\url{https://github.com/techy-Nik/storm-impact-explorer}}
+
+\begin{document}
+
+\title{Storm Impact Explorer: Where, When and Which Severe-Weather Hazards Hurt U.S. States}
+
+\author{
+\IEEEauthorblockN{Ashvin Sharma}
+\IEEEauthorblockA{Ying Wu College of Computing\\
+New Jersey Institute of Technology\\
+Newark, NJ, USA}
+\and
+\IEEEauthorblockN{Nikunj Kantaria}
+\IEEEauthorblockA{Ying Wu College of Computing\\
+New Jersey Institute of Technology\\
+Newark, NJ, USA}
+\and
+\IEEEauthorblockN{Sahaj Singh}
+\IEEEauthorblockA{Ying Wu College of Computing\\
+New Jersey Institute of Technology\\
+Newark, NJ, USA}
+}
+
+\maketitle
+
+\noindent\textbf{Live app:} \appurl\\
+\textbf{Code and data:} \repourl
+
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_dataset}
+\input{sections/03_user}
+\input{sections/04_charts}
+\input{sections/05_usecase}
+\input{sections/06_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

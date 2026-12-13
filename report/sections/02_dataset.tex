@@ -1,0 +1,35 @@
+% OWNER: Ashvin. Needs: source + license, cleaning steps, attribute table (attribute | type | key/value),
+% one paragraph on why the data matters for the domain, one on which questions it can answer.
+% Cite the data as \cite{noaa_stormevents}.
+%
+% Facts (printed by `python scripts/clean_data.py`):
+%  - Source: NOAA NCEI Storm Events Database, yearly "details" CSV files 2016-2025 (files dated 2026-11-19),
+%    public domain U.S. Government data, listed on Data.gov.
+%  - Raw: 655,087 rows x 51 columns from 10 files.
+%  - Removed 31,112 rows outside the 50 states + DC (marine zones, Great Lakes, territories).
+%  - Damage strings such as "25.00K", "1.5M", "2B" converted to dollars; missing damage treated as $0
+%    (DAMAGE_PROPERTY missing in 138,878 raw rows).
+%  - Deaths = direct + indirect; injuries = direct + indirect.
+%  - Kept only "significant" events: total damage >= $25,000 or at least one death or injury.
+%  - About 55 NOAA event types grouped into 9 hazard groups that need different responses
+%    (Flood, Heat & Drought, Tropical & Coastal, Hail, Tornado, Thunderstorm & Wind, Winter & Cold, Wildfire, Other).
+%  - Added Census region, meteorological season, duration in hours.
+%  - Result: 37,987 rows x 21 columns, 51 states, 40 event types; 11,366 rows have no lat/lon (zone events), kept.
+%  - Column list and types: see data/DATA_DICTIONARY.md (you write it, then copy it into the table below).
+\section{Dataset Selection (What)}
+TODO (Ashvin).
+
+\begin{table}[t]
+\caption{Attributes of the cleaned dataset}
+\label{tab:attributes}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Attribute & Type & Key / value \\
+\midrule
+state & Categorical & Key \\
+TODO & & \\
+\bottomrule
+\end{tabular}
+\end{table}
