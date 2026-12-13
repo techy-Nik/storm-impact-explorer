@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+data/raw
+components
+report
+tableau
+video
+docs
+uploads
+*.md
+!README.md
