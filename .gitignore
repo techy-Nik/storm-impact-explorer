@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw NOAA downloads (~140 MB); rebuild with scripts/download_raw.py
+data/raw/
+
+# Custom component build tooling (the built bundle in storm_clock/ IS committed)
+components/hazard_clock/node_modules/
+
+# Uploads kept by the running app
+uploads/
+
+# LaTeX build output
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/*.fdb_latexmk
+report/*.fls
+
+# Unused fallback from Milestone 1
+tableau/web_authoring_guide.html
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
