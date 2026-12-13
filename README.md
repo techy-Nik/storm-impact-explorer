@@ -4,7 +4,7 @@
 
 NJIT Data Visualization final group project by **Ashvin Sharma, Nikunj Kantaria and Sahaj Singh**.
 
-- **Live app:** _being deployed to Hugging Face Spaces (link added here when it's live)_
+- **Live app:** _being deployed to Render (link added here when it's live). The free plan sleeps after 15 idle minutes, so the first load can take about a minute._
 - **Tableau draft (Milestone 1):** https://public.tableau.com/app/profile/nikunj.kantaria/viz/StormImpactExplorerDraft/StormImpactExplorerDraft
 
 ## What it does
@@ -64,6 +64,7 @@ python scripts/clean_data.py     # writes data/storm_events_2016_2025.csv and pr
 ## Repository layout
 ```
 app.py                 Dash app (layout + callbacks)
+Dockerfile, render.yaml  hosting (Render free web service)
 storm_data.py          loading, cleaning, upload parsing, aggregations
 storm_clock/           built custom Dash component (Python wrapper + JS bundle)
 components/hazard_clock/  React + D3 source of the custom component

@@ -1,0 +1,10 @@
+# Render Blueprint: free Docker web service built from this repo's Dockerfile.
+# Render dashboard > New > Blueprint > pick this repo > Apply.
+services:
+  - type: web
+    name: storm-impact-explorer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true

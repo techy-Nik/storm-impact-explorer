@@ -98,6 +98,9 @@ The table under the charts is the accessible "table view" of the numbers.
   `HazardClock(id="clock", data=..., scale="share")`.
 
 ## 6. Hosting
-- The `Dockerfile` installs `requirements.txt` and runs the app with gunicorn on port 7860.
-- `scripts/deploy_hf.py` uploads the app files to a Hugging Face Space (Docker SDK), which builds and hosts it.
-- The free Space sleeps after inactivity, so open it a minute before you need it.
+- The `Dockerfile` installs `requirements.txt` and runs the app with gunicorn (a production web server).
+- `render.yaml` tells Render to build that Dockerfile as a free web service. Every push to `main` redeploys it.
+- The free plan sleeps after 15 minutes without visitors, and the next visit takes about a minute to wake it.
+  Uploaded files are lost when it sleeps; that's fine, because the bundled dataset always loads.
+- `scripts/deploy_hf.py` can deploy the same container to Hugging Face Spaces instead, but Hugging Face now
+  requires a paid PRO plan for Docker Spaces.

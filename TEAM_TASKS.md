@@ -16,7 +16,7 @@ so everyone commits their own work from their own GitHub account. Never commit f
 
 ## Timeline
 - **Sat Dec 13:** repo and tasks set up; Dash app built and pushed (Nikunj). Ashvin and Sahaj start their report sections.
-- **Sun Dec 14, morning:** app live on Hugging Face Spaces; everyone tests it with an upload and opens issues for bugs.
+- **Sun Dec 14, morning:** app live on Render; everyone tests it with an upload and opens issues for bugs.
 - **Sun Dec 14, afternoon:** all report sections committed; each member records their video segment.
 - **Sun Dec 14, night:** Sahaj compiles the final PDF and the full video; everyone commits their contribution statement.
 - **Mon Dec 15:** submit (spare day for fixes). Open the app link in a fresh browser first — the free tier sleeps.

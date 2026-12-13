@@ -70,7 +70,7 @@ def save_upload(df: pd.DataFrame) -> str:
 def _remember(key: str, df: pd.DataFrame) -> None:
     _CACHE[key] = df
     _CACHE.move_to_end(key)
-    while len(_CACHE) > 6:
+    while len(_CACHE) > 3:  # the free host has 512 MB of memory
         _CACHE.popitem(last=False)
 
 
