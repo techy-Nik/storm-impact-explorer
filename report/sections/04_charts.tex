@@ -1,5 +1,118 @@
-% OWNER: Nikunj. One figure + one paragraph per chart (marks, channels, why they fit, one rejected
-% alternative; for the custom chart, how it was built), then the controls (one sentence each naming the
-% user question) and how the charts are linked, then what changed since the Tableau draft.
+% OWNER: Nikunj.
 \section{Charts (How)}
-TODO (Nikunj).
+The app has four linked views, one for each task in Section~\ref{sec:user}. All four are built from the
+uploaded file. The nine hazard groups keep the same hue in every view. The hues come from a categorical
+palette checked for color-vision deficiency, are always assigned in the same order, and ``Other'' is
+neutral gray. Text is always dark or gray ink, never a series color. Every view has a hover tooltip, and
+below the charts a table lists the ten largest events in the current view as an accessible table view.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_map.png}
+\caption{Where: damage by state, 2016--2025, on a log color scale. Clicking a state filters the other views.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Where: state map}
+Fig.~\ref{fig:map} is a choropleth. Its marks are areas (states), and its channel is the luminance of one
+blue hue, from light (little) to dark (a lot). The color scale is logarithmic because state totals range
+from about \$1M to \$68.4B (Texas). On a linear scale every state except a handful would look the same pale
+blue. Geography matters to our user, because neighboring states share hazards and mutual-aid agreements.
+We rejected a sorted bar chart of 51 states: it ranks more precisely but hides regional clusters such as
+the Gulf Coast. The precise rank is still in the tooltip and in the title, e.g. ``Texas has the most
+damage: \$68.4B (29\% of the total)''.
+
+\subsection{When across years: stacked bars}
+Fig.~\ref{fig:trend} uses bars split into one segment per hazard. Year and value use position on a common
+aligned scale, the most accurate channel for magnitude, and hue identifies the hazard. The title is
+computed from the data. For the full dataset it reads ``Damage peaked in 2017 at \$63.2B, 3.3$\times$ the
+median year, led by Flood'' (Hurricane Harvey's flooding). That is the main takeaway: there is no steady
+baseline, only spike years. We rejected nine overlaid lines, which cross and hide the yearly total, and a
+streamgraph, which has no common baseline.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_trend.png}
+\caption{When across years: yearly damage stacked by hazard group. Clicking a segment focuses on that hazard.}
+\label{fig:trend}
+\end{figure}
+
+\subsection{Kill vs.\ destroy: scatter}
+Fig.~\ref{fig:scatter} shows the relationship between two quantitative attributes, using one point per
+NOAA event type. The channels are:
+\begin{itemize}
+\item horizontal position: damage;
+\item vertical position: deaths (both on log scales, with zeros drawn on the axis floor and labeled ``0'');
+\item area: number of events;
+\item hue: hazard group.
+\end{itemize}
+The chart reads by region. Excessive Heat sits top left (2,190 deaths, almost no damage), while Hurricane
+(Typhoon) sits far right (\$70.1B). A budget split by damage alone would therefore underfund heat.
+Only the extremes get direct labels, placed by a small greedy algorithm that avoids collisions. We
+rejected two separate bar charts, which cannot show the trade-off, and a dual-axis chart, which invites
+false comparisons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_scatter.png}
+\caption{Kill vs.\ destroy: damage vs.\ deaths per NOAA event type (log--log); dot area is the number of events.}
+\label{fig:scatter}
+\end{figure}
+
+\subsection{When within a year: the hazard clock (custom component)}
+Fig.~\ref{fig:clock} is our custom chart, a radial heatmap. The marks are arc cells. Angle encodes the
+month, clockwise from January, and each ring is one hazard. Cell luminance encodes that month's share of
+the hazard's yearly total, so every ring shows its seasonal shape whatever its size. A toggle switches to
+absolute amounts on a square-root scale. We chose a circle because the calendar wraps around: December sits
+next to January, whereas the rectangular heatmap in our Tableau draft put them at opposite ends. Angle and
+area are read less accurately than aligned position. To make up for that, the tooltip and the center
+readout give the exact value and share for each cell. We rejected nine small-multiple line charts, which
+are precise but take four times the space and lose the wrap-around.
+
+\emph{How it was built.} The clock is a real Dash component written in JavaScript:
+\begin{itemize}
+\item It is a React class component. React owns the \texttt{<svg>}, and D3~\cite{d3} draws into it after
+each render (\texttt{d3-shape} arcs, \texttt{d3-scale} sequential color, \texttt{d3-selection} events).
+\item The props (cells, hazard order, scale, selection) come from Python.
+\item A click calls \texttt{setProps(\{clickData\})}, which becomes an ordinary Dash callback input~\cite{dash}.
+\item webpack and Babel bundle the code, and Dash's component generator reads the React
+\texttt{propTypes} to produce the Python class \texttt{storm\_clock.HazardClock}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig4_clock.png}
+\caption{When within a year: the custom React + D3 hazard clock. Months run clockwise and each ring is a
+hazard; shade is the share of that hazard's year.}
+\label{fig:clock}
+\end{figure}
+
+\subsection{Controls and linking}
+Each control answers one user question:
+\begin{itemize}
+\item The \emph{upload} answers ``does the picture hold for my own NOAA extract, e.g.\ one recent year?''
+\item The \emph{impact metric} switch (damage, deaths, injuries, events) answers ``what changes if I
+budget for lives instead of property?''
+\item The \emph{year range} slider answers ``what has happened recently?''
+\item The \emph{clock scale} toggle answers ``when does each hazard peak?'' versus ``when is the worst time
+of year overall?''
+\end{itemize}
+
+All clicks write to one shared selection of state, hazard and month. A click on a state, a bar segment, a
+dot, a legend button, or a clock cell, ring or month therefore filters every other view, along with the
+headline numbers, the summary sentence and the events table. A view does not filter on its own dimension.
+It highlights it instead, for example by outlining the selected state, so the user can switch directly.
+Clicking the same mark again, a filter chip, or ``Reset all'' clears the selection. All titles are
+recomputed for the current filters.
+
+\subsection{What changed since the Tableau draft}
+Our Tableau draft had the same four questions. For the final app we:
+\begin{itemize}
+\item replaced the rectangular seasons heatmap with the radial hazard clock;
+\item added file upload, accepting both raw and cleaned NOAA files;
+\item replaced two one-way filter actions with cross-filtering in every direction, plus clearable filter chips;
+\item replaced static titles with titles computed from the data;
+\item switched the map from a linear to a log color scale;
+\item added direct labels on the scatter;
+\item added headline numbers and the events table.
+\end{itemize}

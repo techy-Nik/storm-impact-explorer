@@ -4,8 +4,10 @@
 
 NJIT Data Visualization final group project by **Ashvin Sharma, Nikunj Kantaria and Sahaj Singh**.
 
-- **Live app:** _being deployed to Render (link added here when it's live). The free plan sleeps after 15 idle minutes, so the first load can take about a minute._
+- **Live app:** https://storm-impact-explorer.onrender.com (free plan: after 15 idle minutes it sleeps, so the first load can take about a minute)
 - **Tableau draft (Milestone 1):** https://public.tableau.com/app/profile/nikunj.kantaria/viz/StormImpactExplorerDraft/StormImpactExplorerDraft
+
+![Storm Impact Explorer](docs/app_overview.png)
 
 ## What it does
 A state emergency-management director decides where to pre-position crews and supplies, which hazards get

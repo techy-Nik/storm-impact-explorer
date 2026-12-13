@@ -19,13 +19,36 @@ into one file. Target about 7 minutes, so there's room on both sides of the 6-8 
 - The four questions the app answers (one per chart).
 
 ## 2. Live demo (Nikunj, ~3.5 min)
-Written once the app is final. Covers: uploading a file, the metric switch, the year slider,
-clicking a state on the map, the hazard clock (custom D3 component), and the scatter.
+Live app: https://storm-impact-explorer.onrender.com (open it 2 minutes early; the free host sleeps).
+What to say is in quotes; what to do is in brackets.
+
+1. **Overview (20 s).** [Page at the top.] "This is the Storm Impact Explorer, live on Render. The top row
+   says 37,987 significant storms caused $235.1B of damage, 9,787 deaths and 19,119 injuries from 2016 to 2025."
+2. **Upload (40 s).** [Click "Download it", then drag the file into the upload box.] "Every chart is built
+   from the uploaded file. It takes our cleaned CSV or raw NOAA files." [Optional: upload the raw
+   `StormEvents_details...d2024...csv.gz`; it takes about 15 s, so cut the wait in editing. The whole
+   page becomes 2024 only. Then click "Use the bundled 2016-2025 data".]
+3. **Map + metric switch (40 s).** [Hover Texas.] "With damage, Texas is #1 with $68.4B, 29% of the total."
+   [Click "Deaths".] "Switch to deaths and the story changes: Arizona is #1 with 2,824 deaths. Every title
+   rewrites itself from the data."
+4. **Cross-filtering (40 s).** [Click Arizona on the map.] "Clicking a state filters everything else. In
+   Arizona, Excessive Heat kills the most, 1,497 deaths, and the clock shows heat peaking in July. So an
+   Arizona director staffs up for heat in summer."
+5. **Trend + scatter (30 s).** [Reset all, click "Damage".] "Damage has no steady baseline. It spikes in
+   hurricane and flood years, and 2017 was $63.2B, 3.3 times the median year." [Point at the scatter.]
+   "Heat sits top-left: it kills without destroying. Hurricanes sit far right: they destroy property."
+6. **Hazard clock, our custom D3 component (40 s).** [Hover a few cells, then click the "Tropical" ring
+   label.] "This chart is our own React and D3 Dash component. Months go around the circle so December
+   sits next to January, and each ring is a hazard. Tropical storms peak in August, 37% of their yearly
+   damage." [Click "Absolute amount".] "Absolute mode shows which hazard is biggest in each month."
+7. **Years slider + table (20 s).** [Drag the slider to 2023-2025.] "For the last three years Florida
+   leads with $8.1B." [Scroll down.] "The table lists the individual events behind every view."
 
 ## 3. Insights and limitations (Sahaj, ~2 min)
 - Heat kills the most people (4,011 deaths) but does little damage; hurricanes and floods destroy the most property.
 - Damage is spiky: a few hurricane and flood years dominate the total.
-- Every hazard has a season (tornadoes in spring, heat in July, hurricanes in September).
+- Every hazard has a season: tornadoes are most frequent in April, heat in July, and tropical storms are most
+  frequent and deadliest in September, although August has the most tropical damage (Harvey, Ida).
 - What a director does with this: budget by hazard, staff by month, focus on the states that keep appearing.
 - Limitations: NOAA damage numbers are estimates, missing damage counted as $0, the $25K threshold,
   and events reported by forecast zone have no coordinates.
