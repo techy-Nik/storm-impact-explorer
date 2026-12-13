@@ -19,4 +19,4 @@ script.
 My work is in the commits from techy-Nik.
 
 ## Sahaj Singh
-TODO (Sahaj)
+I wrote the Use Case and Conclusion sections of the report (report/sections/05_usecase.tex and report/sections/06_conclusion.tex), explaining how the visualizations support decision-making and summarizing the project’s findings and limitations. I am also testing the live application using the sample files in data/samples/ to verify that the visualizations update correctly and identify any discrepancies with the expected results. 
