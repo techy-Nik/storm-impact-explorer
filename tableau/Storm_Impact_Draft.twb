@@ -1,0 +1,693 @@
+<?xml version="1.0" ?>
+<!-- build 20262.26.0819.2015                               -->
+<workbook xmlns:user="http://www.tableausoftware.com/xml/user" locale="en_US" original-version="18.1" source-build="2026.2.2 (20262.26.0819.2015)" source-platform="win" version="18.1">
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder/>
+    <AnimationOnByDefault/>
+    <AutoCreateAndUpdateDSDPhoneLayouts/>
+    <MarkAnimation/>
+    <ObjectModelEncapsulateLegacy/>
+    <ObjectModelTableType/>
+    <SchemaViewerObjectModel/>
+    <SetMembershipControl/>
+    <SheetIdentifierTracking/>
+    <WindowsPersistSimpleIdentifiers/>
+    <WorksheetBackgroundTransparency/>
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24"/>
+    <preference name="ui.shelf.height" value="26"/>
+  </preferences>
+  <datasources>
+    <datasource hasconnection="false" inline="true" name="Parameters" version="18.1">
+      <aliases enabled="yes"/>
+      <column caption="Impact Metric" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Damage (USD)&quot;">
+        <calculation class="tableau" formula="&quot;Damage (USD)&quot;"/>
+        <members>
+          <member value="&quot;Damage (USD)&quot;"/>
+          <member value="&quot;Deaths&quot;"/>
+          <member value="&quot;Injuries&quot;"/>
+          <member value="&quot;Events&quot;"/>
+        </members>
+      </column>
+    </datasource>
+    <datasource caption="Storm Events 2016-2025" inline="true" name="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="storm_events_2016_2025" name="textscan.1qh4z8e3v7b0n5c2k9m6x1r4t7yd">
+            <connection class="textscan" directory="Data" filename="storm_events_2016_2025.csv" password="" server=""/>
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.1qh4z8e3v7b0n5c2k9m6x1r4t7yd" name="storm_events_2016_2025.csv" table="[storm_events_2016_2025#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="event_id" ordinal="0"/>
+            <column datatype="date" name="begin_date" ordinal="1"/>
+            <column datatype="integer" name="year" ordinal="2"/>
+            <column datatype="integer" name="month" ordinal="3"/>
+            <column datatype="string" name="season" ordinal="4"/>
+            <column datatype="string" name="state" ordinal="5"/>
+            <column datatype="string" name="state_abbr" ordinal="6"/>
+            <column datatype="string" name="region" ordinal="7"/>
+            <column datatype="string" name="county_zone" ordinal="8"/>
+            <column datatype="string" name="event_type" ordinal="9"/>
+            <column datatype="string" name="hazard_group" ordinal="10"/>
+            <column datatype="integer" name="deaths" ordinal="11"/>
+            <column datatype="integer" name="injuries" ordinal="12"/>
+            <column datatype="real" name="property_damage_usd" ordinal="13"/>
+            <column datatype="real" name="crop_damage_usd" ordinal="14"/>
+            <column datatype="real" name="total_damage_usd" ordinal="15"/>
+            <column datatype="real" name="duration_hours" ordinal="16"/>
+            <column datatype="string" name="tor_ef_scale" ordinal="17"/>
+            <column datatype="string" name="source" ordinal="18"/>
+            <column datatype="real" name="begin_lat" ordinal="19"/>
+            <column datatype="real" name="begin_lon" ordinal="20"/>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes"/>
+      <column caption="storm_events_2016_2025.csv" datatype="table" name="[__tableau_internal_object_id__].[storm_events_2016_2025.csv_4F1D2C8B9A7E4E6B8C1D0F2A3B4C5D6E]" role="measure" type="quantitative"/>
+      <column caption="Impact" datatype="real" name="[Calculation_1000000000000001]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="CASE [Parameters].[Parameter 1]&#10;WHEN &quot;Damage (USD)&quot; THEN [total_damage_usd]&#10;WHEN &quot;Deaths&quot; THEN [deaths]&#10;WHEN &quot;Injuries&quot; THEN [injuries]&#10;ELSE 1&#10;END"/>
+      </column>
+      <column caption="Share of Hazard's Year" datatype="real" name="[Calculation_1000000000000002]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Calculation_1000000000000001]) / MIN({ EXCLUDE [month] : SUM([Calculation_1000000000000001]) })"/>
+      </column>
+      <column caption="Damage $M (log axis)" datatype="real" name="[Calculation_1000000000000003]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([total_damage_usd]) &lt; 10000 THEN 0.01 ELSE SUM([total_damage_usd]) / 1000000 END"/>
+      </column>
+      <column caption="Deaths (log axis)" datatype="real" name="[Calculation_1000000000000004]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([deaths]) &lt; 1 THEN 0.5 ELSE SUM([deaths]) END"/>
+      </column>
+      <column aggregation="Sum" caption="Event ID" datatype="integer" name="[event_id]" role="dimension" type="ordinal"/>
+      <column caption="Begin Date" datatype="date" name="[begin_date]" role="dimension" type="ordinal"/>
+      <column aggregation="Sum" caption="Year" datatype="integer" name="[year]" role="dimension" type="ordinal"/>
+      <column aggregation="Sum" caption="Month" datatype="integer" name="[month]" role="dimension" type="ordinal">
+        <aliases>
+          <alias key="1" value="Jan"/>
+          <alias key="2" value="Feb"/>
+          <alias key="3" value="Mar"/>
+          <alias key="4" value="Apr"/>
+          <alias key="5" value="May"/>
+          <alias key="6" value="Jun"/>
+          <alias key="7" value="Jul"/>
+          <alias key="8" value="Aug"/>
+          <alias key="9" value="Sep"/>
+          <alias key="10" value="Oct"/>
+          <alias key="11" value="Nov"/>
+          <alias key="12" value="Dec"/>
+        </aliases>
+      </column>
+      <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal"/>
+      <column caption="State" datatype="string" name="[state]" role="dimension" semantic-role="[State].[Name]" type="nominal"/>
+      <column caption="State Abbr" datatype="string" name="[state_abbr]" role="dimension" type="nominal"/>
+      <column caption="Region" datatype="string" name="[region]" role="dimension" type="nominal"/>
+      <column caption="County / Zone" datatype="string" name="[county_zone]" role="dimension" type="nominal"/>
+      <column caption="Event Type" datatype="string" name="[event_type]" role="dimension" type="nominal"/>
+      <column caption="Hazard Group" datatype="string" name="[hazard_group]" role="dimension" type="nominal"/>
+      <column caption="Deaths" datatype="integer" name="[deaths]" role="measure" type="quantitative"/>
+      <column caption="Injuries" datatype="integer" name="[injuries]" role="measure" type="quantitative"/>
+      <column caption="Property Damage (USD)" datatype="real" name="[property_damage_usd]" role="measure" type="quantitative"/>
+      <column caption="Crop Damage (USD)" datatype="real" name="[crop_damage_usd]" role="measure" type="quantitative"/>
+      <column caption="Total Damage (USD)" datatype="real" name="[total_damage_usd]" role="measure" type="quantitative"/>
+      <column caption="Duration (hours)" datatype="real" name="[duration_hours]" role="measure" type="quantitative"/>
+      <column caption="Tornado EF Scale" datatype="string" name="[tor_ef_scale]" role="dimension" type="nominal"/>
+      <column caption="Report Source" datatype="string" name="[source]" role="dimension" type="nominal"/>
+      <column caption="Begin Lat" datatype="real" name="[begin_lat]" role="measure" semantic-role="[Geographical].[Latitude]" type="quantitative"/>
+      <column caption="Begin Lon" datatype="real" name="[begin_lon]" role="measure" semantic-role="[Geographical].[Longitude]" type="quantitative"/>
+      <column-instance column="[hazard_group]" derivation="None" name="[none:hazard_group:nk]" pivot="key" type="nominal"/>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true"/>
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:hazard_group:nk]" type="palette">
+            <map to="#2a78d6">
+              <bucket>"Flood"</bucket>
+            </map>
+            <map to="#eb6834">
+              <bucket>"Heat &amp; Drought"</bucket>
+            </map>
+            <map to="#1baf7a">
+              <bucket>"Tropical &amp; Coastal"</bucket>
+            </map>
+            <map to="#eda100">
+              <bucket>"Hail"</bucket>
+            </map>
+            <map to="#e87ba4">
+              <bucket>"Tornado"</bucket>
+            </map>
+            <map to="#008300">
+              <bucket>"Thunderstorm &amp; Wind"</bucket>
+            </map>
+            <map to="#6250d6">
+              <bucket>"Winter &amp; Cold"</bucket>
+            </map>
+            <map to="#e34948">
+              <bucket>"Wildfire"</bucket>
+            </map>
+            <map to="#a9a8a2">
+              <bucket>"Other"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;"/>
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption="storm_events_2016_2025.csv" id="storm_events_2016_2025.csv_4F1D2C8B9A7E4E6B8C1D0F2A3B4C5D6E">
+            <properties context="">
+              <relation connection="textscan.1qh4z8e3v7b0n5c2k9m6x1r4t7yd" name="storm_events_2016_2025.csv" table="[storm_events_2016_2025#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="event_id" ordinal="0"/>
+                  <column datatype="date" name="begin_date" ordinal="1"/>
+                  <column datatype="integer" name="year" ordinal="2"/>
+                  <column datatype="integer" name="month" ordinal="3"/>
+                  <column datatype="string" name="season" ordinal="4"/>
+                  <column datatype="string" name="state" ordinal="5"/>
+                  <column datatype="string" name="state_abbr" ordinal="6"/>
+                  <column datatype="string" name="region" ordinal="7"/>
+                  <column datatype="string" name="county_zone" ordinal="8"/>
+                  <column datatype="string" name="event_type" ordinal="9"/>
+                  <column datatype="string" name="hazard_group" ordinal="10"/>
+                  <column datatype="integer" name="deaths" ordinal="11"/>
+                  <column datatype="integer" name="injuries" ordinal="12"/>
+                  <column datatype="real" name="property_damage_usd" ordinal="13"/>
+                  <column datatype="real" name="crop_damage_usd" ordinal="14"/>
+                  <column datatype="real" name="total_damage_usd" ordinal="15"/>
+                  <column datatype="real" name="duration_hours" ordinal="16"/>
+                  <column datatype="string" name="tor_ef_scale" ordinal="17"/>
+                  <column datatype="string" name="source" ordinal="18"/>
+                  <column datatype="real" name="begin_lat" ordinal="19"/>
+                  <column datatype="real" name="begin_lon" ordinal="20"/>
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption="Map filters dashboard" name="[Action1_094B342B15F34FB2B4C659EF7C20A3FB]">
+      <activation auto-clear="true" type="on-select"/>
+      <source dashboard="Storm Impact Explorer (Draft)" type="sheet" worksheet="Where"/>
+      <command command="tsc:tsl-filter">
+        <param name="exclude" value="Where"/>
+        <param name="special-fields" value="all"/>
+        <param name="target" value="Storm Impact Explorer (Draft)"/>
+      </command>
+    </action>
+    <action caption="Season cell filters dashboard" name="[Action2_C42883BF5038493490DF0E06697B9292]">
+      <activation auto-clear="true" type="on-select"/>
+      <source dashboard="Storm Impact Explorer (Draft)" type="sheet" worksheet="Seasons"/>
+      <command command="tsc:tsl-filter">
+        <param name="exclude" value="Seasons"/>
+        <param name="special-fields" value="all"/>
+        <param name="target" value="Storm Impact Explorer (Draft)"/>
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name="Where">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Gulf states absorb most damage; Arizona's heat causes the most deaths</run>
+            <run>Æ
+</run>
+            <run fontcolor="#52514e" fontsize="9">Fill = selected Impact Metric per state, 2016-2025. Click a state to filter the dashboard.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Storm Events 2016-2025" name="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq"/>
+            <datasource name="Parameters"/>
+          </datasources>
+          <mapsources>
+            <mapsource name="Tableau"/>
+          </mapsources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Impact Metric" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Damage (USD)&quot;">
+              <calculation class="tableau" formula="&quot;Damage (USD)&quot;"/>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq">
+            <column caption="Impact" datatype="real" name="[Calculation_1000000000000001]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="CASE [Parameters].[Parameter 1]&#10;WHEN &quot;Damage (USD)&quot; THEN [total_damage_usd]&#10;WHEN &quot;Deaths&quot; THEN [deaths]&#10;WHEN &quot;Injuries&quot; THEN [injuries]&#10;ELSE 1&#10;END"/>
+            </column>
+            <column caption="State" datatype="string" name="[state]" role="dimension" semantic-role="[State].[Name]" type="nominal"/>
+            <column-instance column="[state]" derivation="None" name="[none:state:nk]" pivot="key" type="nominal"/>
+            <column-instance column="[Calculation_1000000000000001]" derivation="Sum" name="[sum:Calculation_1000000000000001:qk]" pivot="key" type="quantitative"/>
+          </datasource-dependencies>
+          <aggregation value="true"/>
+        </view>
+        <style>
+          <style-rule element="mark">
+            <encoding attr="color" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[sum:Calculation_1000000000000001:qk]" type="custom-interpolated">
+              <color-palette custom="true" name="" type="ordered-sequential">
+                <color>#cde2fb</color>
+                <color>#9ec5f4</color>
+                <color>#6da7ec</color>
+                <color>#3987e5</color>
+                <color>#2a78d6</color>
+                <color>#1c5cab</color>
+                <color>#104281</color>
+                <color>#0d366b</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto"/>
+            </view>
+            <mark class="Multipolygon"/>
+            <encodings>
+              <color column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[sum:Calculation_1000000000000001:qk]"/>
+              <lod column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:state:nk]"/>
+              <geometry column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[Geometry (generated)]"/>
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[Latitude (generated)]</rows>
+        <cols>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid="{437CB95E-6F32-47A4-A464-EE7EF32F3879}"/>
+    </worksheet>
+    <worksheet name="Trend">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Damage spikes in big hurricane and flood years - there is no steady baseline</run>
+            <run>Æ
+</run>
+            <run fontcolor="#52514e" fontsize="9">Stacked bars = selected Impact Metric per year, colored by hazard group. 2025 damage still being revised by NOAA.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Storm Events 2016-2025" name="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq"/>
+            <datasource name="Parameters"/>
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Impact Metric" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Damage (USD)&quot;">
+              <calculation class="tableau" formula="&quot;Damage (USD)&quot;"/>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq">
+            <column caption="Impact" datatype="real" name="[Calculation_1000000000000001]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="CASE [Parameters].[Parameter 1]&#10;WHEN &quot;Damage (USD)&quot; THEN [total_damage_usd]&#10;WHEN &quot;Deaths&quot; THEN [deaths]&#10;WHEN &quot;Injuries&quot; THEN [injuries]&#10;ELSE 1&#10;END"/>
+            </column>
+            <column aggregation="Sum" caption="Year" datatype="integer" name="[year]" role="dimension" type="ordinal"/>
+            <column caption="Hazard Group" datatype="string" name="[hazard_group]" role="dimension" type="nominal"/>
+            <column-instance column="[year]" derivation="None" name="[none:year:ok]" pivot="key" type="ordinal"/>
+            <column-instance column="[hazard_group]" derivation="None" name="[none:hazard_group:nk]" pivot="key" type="nominal"/>
+            <column-instance column="[Calculation_1000000000000001]" derivation="Sum" name="[sum:Calculation_1000000000000001:qk]" pivot="key" type="quantitative"/>
+          </datasource-dependencies>
+          <sort class="manual" column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]" direction="ASC">
+            <dictionary>
+              <bucket>"Flood"</bucket>
+              <bucket>"Heat &amp; Drought"</bucket>
+              <bucket>"Tropical &amp; Coastal"</bucket>
+              <bucket>"Hail"</bucket>
+              <bucket>"Tornado"</bucket>
+              <bucket>"Thunderstorm &amp; Wind"</bucket>
+              <bucket>"Winter &amp; Cold"</bucket>
+              <bucket>"Wildfire"</bucket>
+              <bucket>"Other"</bucket>
+            </dictionary>
+          </sort>
+          <aggregation value="true"/>
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="title" class="0" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[sum:Calculation_1000000000000001:qk]" scope="rows" value="Selected metric"/>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto"/>
+            </view>
+            <mark class="Bar"/>
+            <encodings>
+              <color column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]"/>
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[sum:Calculation_1000000000000001:qk]</rows>
+        <cols>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:year:ok]</cols>
+      </table>
+      <simple-id uuid="{41BEC94F-9AAA-4695-B9D8-2F88BEB74CC1}"/>
+    </worksheet>
+    <worksheet name="Kill vs Destroy">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Heat and rip currents kill without destroying; hurricanes and floods destroy property</run>
+            <run>Æ
+</run>
+            <run fontcolor="#52514e" fontsize="9">One circle per NOAA event type; size = number of events. Zero damage is drawn at $0.01M, zero deaths at 0.5.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Storm Events 2016-2025" name="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq"/>
+            <datasource name="Parameters"/>
+          </datasources>
+          <datasource-dependencies datasource="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq">
+            <column caption="Damage $M (log axis)" datatype="real" name="[Calculation_1000000000000003]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF SUM([total_damage_usd]) &lt; 10000 THEN 0.01 ELSE SUM([total_damage_usd]) / 1000000 END"/>
+            </column>
+            <column caption="Deaths (log axis)" datatype="real" name="[Calculation_1000000000000004]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF SUM([deaths]) &lt; 1 THEN 0.5 ELSE SUM([deaths]) END"/>
+            </column>
+            <column caption="Event Type" datatype="string" name="[event_type]" role="dimension" type="nominal"/>
+            <column caption="Hazard Group" datatype="string" name="[hazard_group]" role="dimension" type="nominal"/>
+            <column aggregation="Sum" caption="Event ID" datatype="integer" name="[event_id]" role="dimension" type="ordinal"/>
+            <column caption="Total Damage (USD)" datatype="real" name="[total_damage_usd]" role="measure" type="quantitative"/>
+            <column caption="Deaths" datatype="integer" name="[deaths]" role="measure" type="quantitative"/>
+            <column-instance column="[event_type]" derivation="None" name="[none:event_type:nk]" pivot="key" type="nominal"/>
+            <column-instance column="[hazard_group]" derivation="None" name="[none:hazard_group:nk]" pivot="key" type="nominal"/>
+            <column-instance column="[event_id]" derivation="Count" name="[cnt:event_id:qk]" pivot="key" type="quantitative"/>
+            <column-instance column="[Calculation_1000000000000003]" derivation="User" name="[usr:Calculation_1000000000000003:qk]" pivot="key" type="quantitative"/>
+            <column-instance column="[Calculation_1000000000000004]" derivation="User" name="[usr:Calculation_1000000000000004:qk]" pivot="key" type="quantitative"/>
+          </datasource-dependencies>
+          <aggregation value="true"/>
+        </view>
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000003:qk]" field-type="quantitative" scale="log" scope="cols" type="space"/>
+            <encoding attr="space" class="0" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000004:qk]" field-type="quantitative" scale="log" scope="rows" type="space"/>
+            <format attr="title" class="0" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000003:qk]" scope="cols" value="Total damage, $ millions (log)"/>
+            <format attr="title" class="0" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000004:qk]" scope="rows" value="Deaths (log)"/>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto"/>
+            </view>
+            <mark class="Circle"/>
+            <encodings>
+              <color column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]"/>
+              <size column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[cnt:event_id:qk]"/>
+              <text column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:event_type:nk]"/>
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true"/>
+                <format attr="mark-labels-cull" value="true"/>
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000004:qk]</rows>
+        <cols>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000003:qk]</cols>
+      </table>
+      <simple-id uuid="{6D7F511F-0459-42D2-81D1-BF3F25B0EB36}"/>
+    </worksheet>
+    <worksheet name="Seasons">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Every hazard has a season: tornadoes peak in April, heat and floods in July, hurricanes in September</run>
+            <run>Æ
+</run>
+            <run fontcolor="#52514e" fontsize="9">Cell shade = share of each hazard's yearly Impact Metric falling in that month. Click a cell to filter.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Storm Events 2016-2025" name="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq"/>
+            <datasource name="Parameters"/>
+          </datasources>
+          <datasource-dependencies datasource="Parameters">
+            <column caption="Impact Metric" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Damage (USD)&quot;">
+              <calculation class="tableau" formula="&quot;Damage (USD)&quot;"/>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource="federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq">
+            <column caption="Impact" datatype="real" name="[Calculation_1000000000000001]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="CASE [Parameters].[Parameter 1]&#10;WHEN &quot;Damage (USD)&quot; THEN [total_damage_usd]&#10;WHEN &quot;Deaths&quot; THEN [deaths]&#10;WHEN &quot;Injuries&quot; THEN [injuries]&#10;ELSE 1&#10;END"/>
+            </column>
+            <column caption="Share of Hazard's Year" datatype="real" name="[Calculation_1000000000000002]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Calculation_1000000000000001]) / MIN({ EXCLUDE [month] : SUM([Calculation_1000000000000001]) })"/>
+            </column>
+            <column caption="Hazard Group" datatype="string" name="[hazard_group]" role="dimension" type="nominal"/>
+            <column aggregation="Sum" caption="Month" datatype="integer" name="[month]" role="dimension" type="ordinal">
+              <aliases>
+                <alias key="1" value="Jan"/>
+                <alias key="2" value="Feb"/>
+                <alias key="3" value="Mar"/>
+                <alias key="4" value="Apr"/>
+                <alias key="5" value="May"/>
+                <alias key="6" value="Jun"/>
+                <alias key="7" value="Jul"/>
+                <alias key="8" value="Aug"/>
+                <alias key="9" value="Sep"/>
+                <alias key="10" value="Oct"/>
+                <alias key="11" value="Nov"/>
+                <alias key="12" value="Dec"/>
+              </aliases>
+            </column>
+            <column-instance column="[hazard_group]" derivation="None" name="[none:hazard_group:nk]" pivot="key" type="nominal"/>
+            <column-instance column="[month]" derivation="None" name="[none:month:ok]" pivot="key" type="ordinal"/>
+            <column-instance column="[Calculation_1000000000000002]" derivation="User" name="[usr:Calculation_1000000000000002:qk]" pivot="key" type="quantitative"/>
+          </datasource-dependencies>
+          <sort class="manual" column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]" direction="ASC">
+            <dictionary>
+              <bucket>"Flood"</bucket>
+              <bucket>"Heat &amp; Drought"</bucket>
+              <bucket>"Tropical &amp; Coastal"</bucket>
+              <bucket>"Hail"</bucket>
+              <bucket>"Tornado"</bucket>
+              <bucket>"Thunderstorm &amp; Wind"</bucket>
+              <bucket>"Winter &amp; Cold"</bucket>
+              <bucket>"Wildfire"</bucket>
+              <bucket>"Other"</bucket>
+            </dictionary>
+          </sort>
+          <aggregation value="true"/>
+        </view>
+        <style>
+          <style-rule element="mark">
+            <encoding attr="color" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000002:qk]" type="custom-interpolated">
+              <color-palette custom="true" name="" type="ordered-sequential">
+                <color>#cde2fb</color>
+                <color>#9ec5f4</color>
+                <color>#6da7ec</color>
+                <color>#3987e5</color>
+                <color>#2a78d6</color>
+                <color>#1c5cab</color>
+                <color>#104281</color>
+                <color>#0d366b</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+          <style-rule element="header">
+            <format attr="width" field="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]" value="150"/>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto"/>
+            </view>
+            <mark class="Square"/>
+            <encodings>
+              <color column="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[usr:Calculation_1000000000000002:qk]"/>
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]</rows>
+        <cols>[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:month:ok]</cols>
+      </table>
+      <simple-id uuid="{A3B7347C-89D6-456E-9CD0-9A23EFA3B9A1}"/>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder="true" name="Storm Impact Explorer (Draft)">
+      <style/>
+      <size sizing-mode="automatic"/>
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="10200" id="10" type-v2="text" w="98400" x="800" y="800">
+            <formatted-text>
+              <run bold="true" fontsize="16">Storm Impact Explorer</run>
+              <run fontcolor="#52514e" fontsize="11">   |   Team: Ashvin Sharma, Nikunj Kantaria, Sahaj Singh</run>
+              <run>Æ
+</run>
+              <run fontcolor="#52514e" fontsize="10">Where, when and which hazards hurt U.S. states most - NOAA Storm Events 2016-2025 (37,987 significant events).</run>
+            </formatted-text>
+          </zone>
+          <zone h="43700" id="11" name="Where" w="39800" x="800" y="11800"/>
+          <zone h="43700" id="12" name="Trend" w="39800" x="40600" y="11800"/>
+          <zone h="43700" id="13" name="Kill vs Destroy" w="39800" x="800" y="55500"/>
+          <zone h="43700" id="14" name="Seasons" w="39800" x="40600" y="55500"/>
+          <zone h="7000" id="20" mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" w="18400" x="80800" y="11800"/>
+          <zone h="26000" id="21" name="Trend" pane-specification-id="0" param="[federated.0s7rm1mp4ctd2a9f1y8hz3e6k0wq].[none:hazard_group:nk]" type-v2="color" w="18400" x="80800" y="19300"/>
+          <zone h="30000" id="22" type-v2="text" w="18400" x="80800" y="45800">
+            <formatted-text>
+              <run bold="true">How to use</run>
+              <run>Æ
+</run>
+              <run fontsize="9">1. Pick an Impact Metric above.</run>
+              <run>Æ
+</run>
+              <run fontsize="9">2. Click a state to filter the other charts.</run>
+              <run>Æ
+</run>
+              <run fontsize="9">3. Click a Seasons cell to focus on one hazard-month.</run>
+              <run>Æ
+</run>
+              <run fontsize="9">4. Click the same mark again to clear.</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid="{97572730-3B08-46D0-9B7C-57DB636C56E8}"/>
+    </dashboard>
+  </dashboards>
+  <windows source-height="44">
+    <window class="worksheet" name="Where">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages"/>
+            <card type="filters"/>
+            <card type="marks"/>
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns"/>
+          </strip>
+          <strip size="2147483647">
+            <card type="rows"/>
+          </strip>
+          <strip size="30">
+            <card type="title"/>
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card mode="compact" param="[Parameters].[Parameter 1]" type="parameter"/>
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{5E8D510F-9E35-4656-8CE8-3B2477EF23A8}"/>
+    </window>
+    <window class="worksheet" name="Trend">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages"/>
+            <card type="filters"/>
+            <card type="marks"/>
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns"/>
+          </strip>
+          <strip size="2147483647">
+            <card type="rows"/>
+          </strip>
+          <strip size="30">
+            <card type="title"/>
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card mode="compact" param="[Parameters].[Parameter 1]" type="parameter"/>
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{2AD33B37-1772-4B32-BF8C-B63833F11EB0}"/>
+    </window>
+    <window class="worksheet" name="Kill vs Destroy">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages"/>
+            <card type="filters"/>
+            <card type="marks"/>
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns"/>
+          </strip>
+          <strip size="2147483647">
+            <card type="rows"/>
+          </strip>
+          <strip size="30">
+            <card type="title"/>
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card mode="compact" param="[Parameters].[Parameter 1]" type="parameter"/>
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{CBC9B165-7650-413B-B283-65A4773AC744}"/>
+    </window>
+    <window class="worksheet" name="Seasons">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages"/>
+            <card type="filters"/>
+            <card type="marks"/>
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns"/>
+          </strip>
+          <strip size="2147483647">
+            <card type="rows"/>
+          </strip>
+          <strip size="30">
+            <card type="title"/>
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card mode="compact" param="[Parameters].[Parameter 1]" type="parameter"/>
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{B96447F8-9B2E-4E75-9FEB-E8E95FB1A350}"/>
+    </window>
+    <window class="dashboard" maximized="true" name="Storm Impact Explorer (Draft)">
+      <viewpoints>
+        <viewpoint name="Where">
+          <zoom type="entire-view"/>
+        </viewpoint>
+        <viewpoint name="Trend">
+          <zoom type="entire-view"/>
+        </viewpoint>
+        <viewpoint name="Kill vs Destroy">
+          <zoom type="entire-view"/>
+        </viewpoint>
+        <viewpoint name="Seasons">
+          <zoom type="entire-view"/>
+        </viewpoint>
+      </viewpoints>
+      <active id="-1"/>
+      <simple-id uuid="{D4EEF085-643F-4822-B9EF-7AAA9B519020}"/>
+    </window>
+  </windows>
+</workbook>
