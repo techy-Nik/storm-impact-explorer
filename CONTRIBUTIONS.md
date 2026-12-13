@@ -11,7 +11,12 @@ I also tested the live app by uploading one of our sample files and checking tha
 commits `f8ed2b0`, `030cbac` and `496f8d8`.
 
 ## Nikunj Kantaria
-TODO (Nikunj)
+I built the data side and the app: the NOAA download and cleaning scripts (`scripts/`, `storm_data.py`), the
+Milestone 1 Tableau draft (`tableau/`), and the Dash app (`app.py`), including our custom React + D3 hazard clock
+component (`components/hazard_clock/`, `storm_clock/`). I deployed the app on Render, set up the repository and
+the task split, and wrote the Charts (How) section of the report with Figures 1-4 and the demo part of the video
+script.
+My work is in the commits from techy-Nik.
 
 ## Sahaj Singh
 TODO (Sahaj)
