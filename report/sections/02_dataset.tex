@@ -1,26 +1,31 @@
-% OWNER: Ashvin. Needs: source + license, cleaning steps, attribute table (attribute | type | key/value),
-% one paragraph on why the data matters for the domain, one on which questions it can answer.
-% Cite the data as \cite{noaa_stormevents}.
-%
-% Facts (printed by `python scripts/clean_data.py`):
-%  - Source: NOAA NCEI Storm Events Database, yearly "details" CSV files 2016-2025 (files dated 2026-11-19),
-%    public domain U.S. Government data, listed on Data.gov.
-%  - Raw: 655,087 rows x 51 columns from 10 files.
-%  - Removed 31,112 rows outside the 50 states + DC (marine zones, Great Lakes, territories).
-%  - Damage strings such as "25.00K", "1.5M", "2B" converted to dollars; missing damage treated as $0
-%    (DAMAGE_PROPERTY missing in 138,878 raw rows).
-%  - Deaths = direct + indirect; injuries = direct + indirect.
-%  - Kept only "significant" events: total damage >= $25,000 or at least one death or injury.
-%  - About 55 NOAA event types grouped into 9 hazard groups that need different responses
-%    (Flood, Heat & Drought, Tropical & Coastal, Hail, Tornado, Thunderstorm & Wind, Winter & Cold, Wildfire, Other).
-%  - Added Census region, meteorological season, duration in hours.
-%  - Result: 37,987 rows x 21 columns, 51 states, 40 event types; 11,366 rows have no lat/lon (zone events), kept.
-%  - Column list and types: see data/DATA_DICTIONARY.md (you write it, then copy it into the table below).
+% OWNER: Ashvin.
 \section{Dataset Selection (What)}
-TODO (Ashvin).
+
+\subsection{Source and cleaning}
+We use the Storm Events Database from NOAA's National Centers for Environmental
+Information~\cite{noaa_stormevents}. It is a U.S. Government work in the public domain and is also listed
+on Data.gov. We downloaded the ten yearly ``details'' files for 2016--2025, which hold 655,087 rows and 51
+columns, and cleaned them with a Python script in our repository:
+\begin{itemize}
+\item \emph{Scope:} we removed 31,112 rows outside the 50 states and DC, such as marine zones and territories.
+\item \emph{Type fixes:} damage is stored as text, so we converted strings like ``25.00K'' and ``1.5M'' to
+dollars, and parsed the date strings.
+\item \emph{Missing values:} missing damage counts as \$0 (property damage is blank in 138,878 raw rows), so
+our totals are likely low. We kept the 11,366 events without coordinates, because the map only needs the state.
+\item \emph{Derived columns:} we added direct and indirect deaths together, and did the same for injuries. We
+also derived total damage, duration, season and Census region, and sorted NOAA's event types into nine
+hazard groups that need different responses.
+\item \emph{Filter:} we kept events with at least \$25,000 of damage, or at least one death or injury.
+\end{itemize}
+The result has 37,987 rows and 21 columns. Each row is one storm event.
+
+\subsection{Data abstraction}
+Table~\ref{tab:attributes} lists the attributes the app uses. The dataset is a flat table whose unique key
+is \texttt{event\_id}. The charts summarize events by state, year, month and hazard, so these act as keys
+in the derived tables behind each chart. Month is ordered but also cyclic, which led to our custom chart.
 
 \begin{table}[t]
-\caption{Attributes of the cleaned dataset}
+\caption{Attributes used in the app}
 \label{tab:attributes}
 \centering
 \footnotesize
@@ -28,8 +33,29 @@ TODO (Ashvin).
 \toprule
 Attribute & Type & Key / value \\
 \midrule
-state & Categorical & Key \\
-TODO & & \\
+event\_id & Categorical (identifier) & Key \\
+state & Categorical (spatial) & Key \\
+county\_zone & Categorical (spatial) & Key \\
+event\_type (40 types) & Categorical & Key \\
+hazard\_group (9 groups) & Categorical & Key \\
+begin\_date & Ordinal (temporal) & Key \\
+year & Ordinal (temporal) & Key \\
+month & Ordinal (cyclic) & Key \\
+deaths & Quantitative & Value \\
+injuries & Quantitative & Value \\
+property\_damage\_usd & Quantitative & Value \\
+crop\_damage\_usd & Quantitative & Value \\
+total\_damage\_usd & Quantitative & Value \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Justification}
+\emph{Relevance.} Severe weather affects every state, and the cost is uneven. Texas, Florida, Louisiana and
+California account for 73\% of all recorded damage. States have limited crews, supplies and money, so it
+matters where, when and from which hazard the losses come.
+
+\emph{Questions.} Each event has a place, a date, a hazard type and several measures of harm. The data can
+therefore answer which states are hit hardest, how losses change from year to year, which hazards kill and
+which mainly destroy property, and when each hazard peaks. It describes past events. It cannot forecast
+storms or show whether a preparedness program worked.
