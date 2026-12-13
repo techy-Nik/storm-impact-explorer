@@ -1,4 +1,9 @@
-% OWNER: Sahaj. What the app shows, limitations (NOAA damage values are estimates, missing damage
-% treated as $0, 25K threshold, county/zone events lack coordinates), future work.
+
+% OWNER: Sahaj.
 \section{Conclusion}
-TODO (Sahaj).
+
+The Storm Impact Explorer provides an interactive way to examine the geographic, temporal, economic and human impacts of severe weather events using NOAA storm events data. The state map, yearly stacked bars, scatter plot and custom hazard clock answer four complementary questions: where impacts occur, how they change across years, which hazards cause damage or deaths, and when hazards peak within a year. Linking these views allows emergency-management directors to explore historical patterns and make more informed decisions about preparedness funding, resource allocation and seasonal staffing.
+
+The application has several limitations. NOAA damage values are estimates and may not represent the full economic cost of an event. Missing damage values are treated as \$0, which may underestimate actual losses. The \$25,000 damage threshold also limits the representation of smaller events and their cumulative impacts. Additionally, some county- or zone-level events lack geographic coordinates, limiting the accuracy of more detailed spatial analysis. Historical patterns should therefore be used to support preparedness decisions rather than as predictions of future events.
+
+Future work could include county-level visualizations where geographic information is available, adjustable damage thresholds, and clearer indicators of missing or uncertain damage estimates. Incorporating population and inflation data could also support fairer comparisons across states and years. Finally, testing the application with emergency-management professionals would help evaluate whether the visualizations improve the accuracy and efficiency of real preparedness decisions.
