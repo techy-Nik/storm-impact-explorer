@@ -45,7 +45,7 @@ Legend: [x] done · [ ] to do (owner)
 
 ### 6. Video (replaces the live presentation, 6-8 min)
 - [x] Script and timing in `video/SCRIPT.md`; title slide `video/title_slide.png`.
-- [ ] Segment 1 (Ashvin) · Segment 2, demo (Nikunj) · Segment 3 + joining the parts (Sahaj).
+- [ ] Segment 1 (Ashvin) · Segment 2, demo (Nikunj) · Segment 3 (Sahaj) · joining the parts (Nikunj).
 - [ ] Final video uploaded (Drive or YouTube, unlisted) and linked in the README; not committed to Git.
 - [ ] Backup screenshots in `docs/screenshots/` (Sahaj).
 

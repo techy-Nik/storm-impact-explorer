@@ -10,15 +10,15 @@ so everyone commits their own work from their own GitHub account. Never commit f
 | Member | Owns | Files |
 |---|---|---|
 | **Ashvin Sharma** | Report: Abstract, Introduction, Dataset (What), User (Why) · data dictionary · video segment 1 | `report/sections/00_abstract.tex`, `01_intro.tex`, `02_dataset.tex`, `03_user.tex`, `data/DATA_DICTIONARY.md` |
-| **Nikunj Kantaria** | Data pipeline, Tableau draft, Dash app + custom D3 component, hosting · Report: Charts (How) · video segment 2 (demo) | `app.py`, `storm_data.py`, `components/`, `storm_clock/`, `scripts/`, `tableau/`, `report/sections/04_charts.tex` |
-| **Sahaj Singh** | Report: Use Case, Conclusion, references, final PDF (5-page limit; figures 1-4 are already in `report/figures/`) · backup screenshots · video segment 3 + joining the final video | `report/sections/05_usecase.tex`, `06_conclusion.tex`, `report/references.bib`, `docs/screenshots/`, `video/` |
+| **Nikunj Kantaria** | Data pipeline, Tableau draft, Dash app + custom D3 component, hosting · Report: Charts (How) · video segment 2 (demo) + joining the final video | `app.py`, `storm_data.py`, `components/`, `storm_clock/`, `scripts/`, `tableau/`, `report/sections/04_charts.tex` |
+| **Sahaj Singh** | Report: Use Case, Conclusion, references, final PDF (5-page limit; figures 1-4 are already in `report/figures/`) · backup screenshots · video segment 3 | `report/sections/05_usecase.tex`, `06_conclusion.tex`, `report/references.bib`, `docs/screenshots/`, `video/` |
 | **Everyone** | Your own contribution statement · test the live app once · read `docs/HOW_IT_WORKS.md` so you can explain any part | `CONTRIBUTIONS.md` (your own paragraph only) |
 
 ## Timeline
 - **Sat Dec 13:** repo and tasks set up; Dash app built and pushed (Nikunj). Ashvin and Sahaj start their report sections.
 - **Sun Dec 14, morning:** app live on Render; everyone tests it with an upload and opens issues for bugs.
 - **Sun Dec 14, afternoon:** all report sections committed; each member records their video segment.
-- **Sun Dec 14, night:** Sahaj compiles the final PDF and the full video; everyone commits their contribution statement.
+- **Sun Dec 14, night:** Sahaj compiles the final PDF; Nikunj joins the full video; everyone commits their contribution statement.
 - **Mon Dec 15:** submit (spare day for fixes). Open the app link in a fresh browser first — the free tier sleeps.
 
 ## Video (6-8 min, every member speaks)
@@ -26,6 +26,8 @@ Script and timing are in `video/SCRIPT.md`.
 1. Problem and user, about 1.5 min (Ashvin)
 2. Live demo of the app, about 3.5 min (Nikunj)
 3. Key insights, decision support and limitations, about 2 min (Sahaj)
+
+Everyone sends their clip to Nikunj, who joins them into the final video.
 
 ## Delivering the video
 - Use `video/title_slide.png` as the opening frame.

@@ -1,7 +1,7 @@
 # Video script (6-8 minutes, every member speaks)
 
 The recorded video replaces the live presentation. Each member records their own part (screen + voice,
-e.g. the Windows Snipping Tool screen recorder, OBS or Zoom), then Sahaj joins them into one file.
+e.g. the Windows Snipping Tool screen recorder, OBS or Zoom), then Nikunj joins them into one file.
 Or record one Zoom/Meet call where each person shares the app and speaks in turn.
 
 | # | Part | Speaker | Time | On screen |
@@ -159,8 +159,8 @@ cannot forecast the next storm.
 In short, Storm Impact Explorer shows a director where, when and which storms hurt their state, so they can
 plan for them. Thank you for watching.
 
-## Joining the video (Sahaj)
-1. Collect `Ashvin_part1.mp4`, `Nikunj_part2.mp4` and your own `Sahaj_part3.mp4` (shared Google Drive folder).
+## Joining the video (Nikunj)
+1. Collect `Ashvin_part1.mp4`, your own `Nikunj_part2.mp4` and `Sahaj_part3.mp4` (shared Google Drive folder).
 2. Open **Clipchamp** (free with Windows) > Create a new video > import the three clips and
    `video/title_slide.png`.
 3. Drag them onto the timeline in order. Put the title slide first for about 5 seconds, unless Ashvin
@@ -168,7 +168,7 @@ plan for them. Thank you for watching.
 4. Trim dead air at the start and end of each clip, and any mistakes.
 5. Check the total length is **6-8 minutes**, then Export at **1080p**.
 6. Upload to Google Drive (share: anyone with the link can view) or YouTube (unlisted).
-7. Add the link to the README (Live app section) from your GitHub account, and send it to Nikunj for the submission.
+7. Add the link to the README (next to the live app link) and include it in the submission.
 
 ## Recording tips
 - 1080p, close other tabs, turn notifications off.
