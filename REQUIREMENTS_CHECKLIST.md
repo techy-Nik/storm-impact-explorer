@@ -16,12 +16,12 @@ Legend: [x] done · [ ] to do (owner)
 - [x] 21 columns, 37,987 rows. Categorical columns include state, region, season, event_type, hazard_group
       and source; quantitative columns include deaths, injuries, the damage columns and duration.
 - [x] Cleaning recorded (`python scripts/clean_data.py` prints every number).
-- [ ] `data/DATA_DICTIONARY.md` and the report's attribute table (Ashvin).
-- [ ] Report: source + license, cleaning steps, domain paragraph, questions paragraph (Ashvin).
+- [x] `data/DATA_DICTIONARY.md` and the report's attribute table (Ashvin).
+- [x] Report: source + license, cleaning steps, domain paragraph, questions paragraph (Ashvin).
 
 ### 2. User (Why)
 - [x] Audience: state emergency-management directors.
-- [ ] Report: decisions, why a visualization beats a table, 3-4 abstract tasks, validation paragraph (Ashvin).
+- [x] Report: decisions, why a visualization beats a table, 3-4 abstract tasks, validation paragraph (Ashvin).
 
 ### 3. Charts (How)
 - [x] Four interactive charts with data-driven takeaway titles: map, stacked bars, scatter, hazard clock.
@@ -38,8 +38,8 @@ Legend: [x] done · [ ] to do (owner)
 - [x] App URL on report page 1 (`report/main.tex`).
 
 ### 5. Report (3-5 pages, IEEE conference template, double column)
-- [x] Page 1: title, names, app URL, GitHub URL. [ ] Abstract (Ashvin).
-- [ ] Introduction, Dataset, User (Ashvin) · [x] Charts (Nikunj) · [ ] Use Case, Conclusion (Sahaj).
+- [x] Page 1: title, names, app URL, GitHub URL, abstract.
+- [x] Introduction, Dataset, User (Ashvin) · [x] Charts (Nikunj) · [ ] Use Case, Conclusion (Sahaj).
 - [ ] References checked, PDF compiled on Overleaf, within 5 pages (Sahaj).
 - [ ] Every figure referenced in the text. The Charts section cites Figs. 1-4; the Use Case should too.
 
