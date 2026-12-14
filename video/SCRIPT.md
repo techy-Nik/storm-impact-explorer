@@ -121,14 +121,54 @@ The year slider limits every chart. In the last three years, Florida leads, with
 And this table lists the individual events behind the current view. Now Sahaj will explain what this means
 for a director.
 
-## 3. Insights and limitations (Sahaj, ~1.75 min)
-- Heat kills the most people (4,011 deaths) but does little damage; hurricanes and floods destroy the most property.
-- Damage is spiky: a few hurricane and flood years dominate the total.
-- Every hazard has a season: tornadoes are most frequent in April, heat in July, and tropical storms are most
-  frequent and deadliest in September, although August has the most tropical damage (Harvey, Ida).
-- What a director does with this: budget by hazard, staff by month, focus on the states that keep appearing.
-- Limitations: NOAA damage numbers are estimates, missing damage counted as $0, the $25K threshold,
-  and events reported by forecast zone have no coordinates.
+## 3. Insights, decision support, limitations (Sahaj, ~1.75 min, about 255 words)
+
+Before recording: open the app, press F5, click **"Deaths"** and then the **"Heat & Drought"** button in the
+hazard row, so all charts show heat deaths.
+
+**[Charts showing heat deaths.]**
+
+Thanks, Nikunj. So what does this mean for a director? First, the deadliest hazard is not the costliest. Heat
+and drought cause 41 percent of all storm deaths, 4,011 people, but less than 1 percent of the damage. Tropical
+storms and floods are the opposite: together they cause 71 percent of the damage. A budget based only on
+damage would underfund heat.
+
+**[Click "Damage", click "Heat & Drought" again to clear it, and point at the bar chart.]**
+
+Second, damage comes in spikes. 2017 and 2018 alone hold 44 percent of the decade's damage. So a director
+should keep reserves for a bad year, not an average one.
+
+**[Scroll down to the hazard clock.]**
+
+Third, every hazard has a season. Tornadoes are most frequent in April, heat in July, and tropical storms in
+September, while August brings the most tropical damage. That tells a director which months to staff up, and
+when to move crews and supplies before the season starts.
+
+**[Scroll up, click "Deaths", then click Arizona on the map.]**
+
+And every state is different. In Arizona, 96 percent of storm deaths come from heat, so that state's plan
+should start with heat.
+
+Our app also has limits. NOAA's damage numbers are estimates, not adjusted for inflation, and missing damage
+counts as zero, so the totals are probably low. Events under 25,000 dollars with no casualties are left out.
+About 11,000 events have no exact location, so the app works at the state level. And it shows the past; it
+cannot forecast the next storm.
+
+**[Click "Reset all".]**
+
+In short, Storm Impact Explorer shows a director where, when and which storms hurt their state, so they can
+plan for them. Thank you for watching.
+
+## Joining the video (Sahaj)
+1. Collect `Ashvin_part1.mp4`, `Nikunj_part2.mp4` and your own `Sahaj_part3.mp4` (shared Google Drive folder).
+2. Open **Clipchamp** (free with Windows) > Create a new video > import the three clips and
+   `video/title_slide.png`.
+3. Drag them onto the timeline in order. Put the title slide first for about 5 seconds, unless Ashvin
+   already shows it in his clip.
+4. Trim dead air at the start and end of each clip, and any mistakes.
+5. Check the total length is **6-8 minutes**, then Export at **1080p**.
+6. Upload to Google Drive (share: anyone with the link can view) or YouTube (unlisted).
+7. Add the link to the README (Live app section) from your GitHub account, and send it to Nikunj for the submission.
 
 ## Recording tips
 - 1080p, close other tabs, turn notifications off.
