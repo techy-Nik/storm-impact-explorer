@@ -5,6 +5,7 @@
 NJIT Data Visualization final group project by **Ashvin Sharma, Nikunj Kantaria and Sahaj Singh**.
 
 - **Live app:** https://storm-impact-explorer.onrender.com (free plan: after 15 idle minutes it sleeps, so the first load can take about a minute)
+- **Video walkthrough (7:52):** https://drive.google.com/file/d/1fWNfzg2j1csnoXBbszqg_vVdae6LLrnF/view?usp=sharing
 - **Tableau draft (Milestone 1):** https://public.tableau.com/app/profile/nikunj.kantaria/viz/StormImpactExplorerDraft/StormImpactExplorerDraft
 
 ![Storm Impact Explorer](docs/app_overview.png)
